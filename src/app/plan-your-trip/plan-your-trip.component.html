@@ -1,0 +1,43 @@
+<div>
+    <mat-toolbar>
+    <button mat-button routerLink="/loginhome" style="color:rgb(223, 246, 246)"><mat-icon>home</mat-icon> Back to Home</button>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <h1>Welcome Select Your Favourite Trip From Below </h1>
+    </mat-toolbar>
+    <div style="text-align: right;">
+        <button mat-button routerLink="/login" style="color:rgb(223, 246, 246);"><mat-icon>login</mat-icon> Logout</button>
+    </div>
+    <div *ngFor="let t of trips"><br></div>
+    <br><br><br><br><br><br><br>
+    <div style="font-size: 130%;" class="container">
+        <table class="table">
+            <tbody>
+                <tr>
+                    <th>Trip ID</th>
+                    <th>Trip Name</th>
+                    <th>Places Covered</th>
+                    <th>Distance Travelled</th>
+                    <th>No Of Bookings</th>
+                    <th>Services Included</th>
+                    <th>Rating *5*</th>
+                    <th>Total Cost *Distance X 40INR*</th>
+                </tr>
+                <tr *ngFor="let trip of trips">
+                    <td>{{trip.tripId}}</td>
+                    <td>{{trip.name}}</td>
+                    <td>{{trip.placesCovered}}</td>
+                    <td>{{trip.totalDistance}}</td>
+                    <td>{{trip.noOfBookings}}</td>
+                    <td>{{trip.servicesIncluded}}</td>
+                    <td>{{trip.rating}}</td>
+                    <td>{{trip.totalDistance*40}}</td>
+                    <td><button mat-button btn success style="color:rgb(223, 246, 246);" (click)="reviews(trip.tripId)">See Reviews</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div style="text-align: center;">
+        <button mat-button routerLink="/booking" style="color:rgb(223, 246, 246);">Book your Trip</button>
+    </div>
+    
+</div>

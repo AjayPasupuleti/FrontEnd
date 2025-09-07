@@ -1,0 +1,46 @@
+<style>
+    .main{
+        background-color: rgb(144, 204, 204);
+    }
+    .image{
+        width: 3.4%;
+    }
+</style>
+<div class="main">
+<mat-toolbar>
+    <img class="image" src="https://static.vecteezy.com/system/resources/thumbnails/008/997/535/small/abc-logo-abc-letter-abc-letter-logo-design-intitials-abc-logo-linked-with-circle-and-uppercase-monogram-logo-abc-typography-for-technology-business-and-real-estate-brand-vector.jpg">
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <h1 style="color:rgb(223,246,246);font-size: larger;font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;">ABC PRIVATE LIMITED</h1>
+    &nbsp;&nbsp;&nbsp;
+    <span style="color:rgb(223,246,246); font-size: small;">Experience the best</span>
+  </mat-toolbar>
+<br>
+</div>
+<div style="text-align:center">Update Trip</div>
+<br><br><br><br>
+<div class="container col-md-4 offset-mid-3" style="font-size: 120%;">
+    <form (ngSubmit)="updateTrip()">
+        <div class="form-group">
+            <label>Trip Name</label>
+            <input id="name" class="form-control" placeholder="{{trip.name}}" type="text" [(ngModel)]="trip.name" name="name">
+        </div>
+        <div class="form-group">
+            <label>Places Covered(Add places seperated by space)</label>
+            <input id="placesCovered" class="form-control" placeholder="{{trip.placesCovered}}" type="text" [(ngModel)]="trip.placesCovered" name="placesCovered">
+        </div>
+        <div class="form-group">
+            <label>Services Included</label>
+            <input id="servicesIncluded" class="form-control" type="text" placeholder="{{trip.servicesIncluded}}" [(ngModel)]="trip.servicesIncluded" name="servicesIncluded">
+        </div>
+        <div class="form-group">
+            <label>Total Distance</label>
+            <input id="totalDistance" class="form-control" type="text" placeholder="{{trip.totalDistance}}" [(ngModel)]="trip.totalDistance" name="totalDistance">
+        </div>
+        <br>
+        <div style="text-align:center;">
+        <button mat-button style="color:rgb(223, 246, 246);background-color:rgb(2, 126, 164)" routerLink="/trips" routerLinkActive="active"> Back</button>
+            &nbsp;&nbsp;&nbsp;
+        <button class="btn btn-success" type="Submit"> Submit</button>
+        </div>
+    </form>
+</div>

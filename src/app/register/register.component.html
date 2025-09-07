@@ -1,0 +1,61 @@
+<style>
+    .main{
+        background-color: rgb(144, 204, 204);
+    }
+    .image{
+        width: 3.4%;
+    }
+</style>
+<div class="main">
+<div>
+<mat-toolbar>
+    <img class="image" src="https://static.vecteezy.com/system/resources/thumbnails/008/997/535/small/abc-logo-abc-letter-abc-letter-logo-design-intitials-abc-logo-linked-with-circle-and-uppercase-monogram-logo-abc-typography-for-technology-business-and-real-estate-brand-vector.jpg">
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <h1 style="color:rgb(223,246,246);font-size: larger;font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;">ABC PRIVATE LIMITED</h1>
+    &nbsp;&nbsp;&nbsp;
+    <span style="color:rgb(223,246,246); font-size: small;">Experience the best</span>
+  </mat-toolbar>
+  </div>
+  <br><br>
+<div style="text-align: right;">
+    <button mat-button routerLink="/home" style="color:rgb(223, 246, 246);"><mat-icon>home</mat-icon> Back to Home</button>
+</div>
+<br>
+<div class="container col-md-4 offset-mid-3">
+    <form (ngSubmit)="OnSubmit()">
+        <div class="form-group">
+            <label>Name </label>
+            <input id="name" required="required" class="form-control" type="text" [(ngModel)]="customer.name" [(ngModel)]="user.userName" name="name">
+        </div>
+        <div class="form-group">
+            <label>Date Of Birth</label>
+            <input id="dateOfBirth" required="required" class="form-control" type="date" [(ngModel)]="customer.dateOfBirth" name="dateOfBirth">
+        </div>
+        <div class="form-group">
+            <label>Mobile Number </label>
+            <input id="mobileNo" required="required" class="form-control" type="number" [(ngModel)]="customer.mobileNo" name="mobileNo">
+        </div>
+        <div class="form-group">
+            <label>Email Id</label>
+            <input id="emailId" required="required" class="form-control" type="text" [(ngModel)]="customer.emailId" name="emailId">
+        </div>
+        <div class="form-group">
+            <label>Number Of Trips Booked </label>
+            <input id="noOfTripsBooked" required="required" class="form-control" type="number" [(ngModel)]="customer.noOfTripsBooked" name="noOfTripsBooked">
+        </div>
+        <div class="form-group">
+            <label>Address</label>
+            <input id="Address" required="required" class="form-control" type="text" [(ngModel)]="customer.address" name="address">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input id="password" required="required" class="form-control" type="password" [(ngModel)]="user.password" name="password">
+        </div>
+        <div class="form-group">
+            <label>Re-Enter Password</label>
+            <input id="password" required="required" class="form-control" type="text" name="password">
+        </div>
+        <button class="btn btn-success" type="Submit"> Submit</button>
+    </form>
+    </div>
+</div>

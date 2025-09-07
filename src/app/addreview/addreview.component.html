@@ -1,0 +1,45 @@
+<style>
+    .main{
+        background-color: rgb(144, 204, 204);
+    }
+    .image{
+        width: 3.4%;
+    }
+</style>
+<div class="main">
+<mat-toolbar>
+    <img class="image" src="https://static.vecteezy.com/system/resources/thumbnails/008/997/535/small/abc-logo-abc-letter-abc-letter-logo-design-intitials-abc-logo-linked-with-circle-and-uppercase-monogram-logo-abc-typography-for-technology-business-and-real-estate-brand-vector.jpg">
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <h1 style="color:rgb(223,246,246);font-size: larger;font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;">ABC PRIVATE LIMITED</h1>
+    &nbsp;&nbsp;&nbsp;
+    <span style="color:rgb(223,246,246); font-size: small;">Experience the best</span>
+  </mat-toolbar>
+<br>
+</div>&nbsp;&nbsp;
+<div style="font-size: 150%; text-align:center;">Review The Trip</div>
+<div class="container col-md-4 offset-mid-3" style="font-size: 120%;">
+    <form (ngSubmit)="onSubmit()">
+        <div class="form-group">
+            <label>Customer Id</label>
+            <input id="customerId" required="required" class="form-control" type="number" [(ngModel)]="r.customerId" name="customerId">
+        </div>
+        <div class="form-group">
+            <label>Trip Id</label>
+            <input id="tripId" required="required" class="form-control" type="number" [(ngModel)]="r.tripId" name="tripId">
+        </div>
+        <div class="form-group">
+            <label>Rating (Out Of 5)</label>
+            <input id="rating" required="required" class="form-control" type="number" [(ngModel)]="r.rating" name="rating">
+        </div>
+        <div class="form-group">
+            <label>Add Description</label>
+            <input id="description" required="required" class="form-control" type="text" [(ngModel)]="r.description" name="description">
+        </div>
+        <br>
+        <div style="text-align:center;">
+        <button mat-button style="color:rgb(223, 246, 246);background-color:rgb(2, 126, 164)" routerLink="/review" routerLinkActive="active"> Back</button>
+            &nbsp;&nbsp;&nbsp;
+      <button class="btn btn-success" type="Submit"> Submit</button>
+      </div>
+    </form>    
+</div>

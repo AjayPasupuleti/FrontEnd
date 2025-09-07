@@ -1,0 +1,56 @@
+<style>
+    .main{
+        background-color: rgb(144, 204, 204);
+    }
+    .image{
+        width: 3.4%;
+    }
+</style>
+<div class="main">
+<mat-toolbar>
+    <img class="image" src="https://static.vecteezy.com/system/resources/thumbnails/008/997/535/small/abc-logo-abc-letter-abc-letter-logo-design-intitials-abc-logo-linked-with-circle-and-uppercase-monogram-logo-abc-typography-for-technology-business-and-real-estate-brand-vector.jpg">
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <h1 style="color:rgb(223,246,246);font-size: larger;font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;">ABC PRIVATE LIMITED</h1>
+    &nbsp;&nbsp;&nbsp;
+    <span style="color:rgb(223,246,246); font-size: small;">Experience the best</span>
+  </mat-toolbar>
+<br><br>
+</div>
+<div>
+    <button mat-button routerLink="/admin" style="color:rgb(223, 246, 246)"><mat-icon>edit</mat-icon> Manage Partner</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <button mat-button routerLink="/trips" style="color:rgb(223, 246, 246)"><mat-icon>edit</mat-icon>&nbsp; Manage Trips</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <button mat-button routerLink="/adduser" style="color:rgb(223, 246, 246)"><mat-icon>add</mat-icon> &nbsp;Add Users</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <button mat-button routerLink="/usercredentials" style="color:rgb(223, 246, 246)"><mat-icon>edit</mat-icon> &nbsp;Manage User Credentials</button>
+</div>
+<div style="text-align:right">
+    <button mat-button style="color:rgb(223, 246, 246);background-color:rgb(2, 126, 164)" routerLink="/home" routerLinkActive="active"><mat-icon>logout</mat-icon> &nbsp;logout</button>
+    &nbsp;&nbsp;
+    <button mat-button routerLink="/loginhome" style="color:rgb(223, 246, 246)"><mat-icon>home</mat-icon> Back to Home</button>
+</div>
+<br><br><br><br>
+<div class="container" style="font-size: 120%;">
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Customer Id</th>
+                <th>Name</th>
+                <th>Date Of Birth</th>
+                <th>Mobile Number</th>
+                <th>Email Id</th>
+                <th>No Of Trips Booked</th>
+                <th>Address</th>
+            </tr>
+            <tr *ngFor="let customer of customers">
+                <td>{{customer.customer_Id}}</td>
+                <td>{{customer.name}}</td>
+                <td>{{customer.dateOfBirth}}</td>
+                <td>{{customer.mobileNo}}</td>
+                <td>{{customer.emailId}}</td>
+                <td>{{customer.noOfTripsBooked}}</td>
+                <td>{{customer.address}}</td>
+                <td><button class="btn btn-success" (click)="updateCustomer(customer.customer_Id)">update</button></td>
+                <td><button class="btn btn-danger" (click)="deleteCustomer(customer.customer_Id)">delete</button></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

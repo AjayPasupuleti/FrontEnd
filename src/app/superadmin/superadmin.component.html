@@ -1,0 +1,46 @@
+<style>
+    .main{
+        background-color: rgb(144, 204, 204);
+    }
+    .image{
+        width: 3.4%;
+    }
+</style>
+<div class="main">
+<mat-toolbar>
+    <img class="image" src="https://static.vecteezy.com/system/resources/thumbnails/008/997/535/small/abc-logo-abc-letter-abc-letter-logo-design-intitials-abc-logo-linked-with-circle-and-uppercase-monogram-logo-abc-typography-for-technology-business-and-real-estate-brand-vector.jpg">
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <h1 style="color:rgb(223,246,246);font-size: larger;font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;">ABC PRIVATE LIMITED</h1>
+    &nbsp;&nbsp;&nbsp;
+    <span style="color:rgb(223,246,246); font-size: small;">Experience the best</span>
+  </mat-toolbar>
+<br>
+</div>
+<br>
+<div>
+    <button mat-button routerLink="/addadmin" style="color:rgb(223, 246, 246)"><mat-icon>add</mat-icon> &nbsp;Add Admin</button>
+</div>
+<div style="text-align:right">
+    <button mat-button style="color:rgb(223, 246, 246);background-color:rgb(2, 126, 164)" routerLink="/home" routerLinkActive="active"><mat-icon>logout</mat-icon> &nbsp;logout</button>
+    &nbsp;&nbsp;
+    <button mat-button routerLink="/loginhome" style="color:rgb(223, 246, 246)"><mat-icon>home</mat-icon> Back to Home</button>
+</div>
+<br><br><br><br>
+<div class="container" style="font-size: 120%;">
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Admin Id</th>
+                <th>Admin Name</th>
+                <th>Email Id</th>
+            </tr>
+            <tr *ngFor="let admin of admins">
+                <td>{{admin.adminId}}</td>
+                <td>{{admin.name}}</td>
+                <td>{{admin.emailId}}</td>
+                <td><button class="btn btn-success" (click)="updateAdmin(admin.adminId)">update</button></td>
+                <td><button class="btn btn-danger" (click)="deleteAdmin(admin.adminId)" >delete</button></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,76 @@
+<style>
+    .main{
+        background-color: rgb(144, 204, 204);
+    }
+    .image{
+        width: 3.4%;
+    }
+</style>
+<div class="main">
+<mat-toolbar>
+    <img class="image" src="https://static.vecteezy.com/system/resources/thumbnails/008/997/535/small/abc-logo-abc-letter-abc-letter-logo-design-intitials-abc-logo-linked-with-circle-and-uppercase-monogram-logo-abc-typography-for-technology-business-and-real-estate-brand-vector.jpg">
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <h1 style="color:rgb(223,246,246);font-size: larger;font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;">ABC PRIVATE LIMITED</h1>
+    &nbsp;&nbsp;&nbsp;
+    <span style="color:rgb(223,246,246); font-size: small;">Experience the best</span>
+  </mat-toolbar>
+  <div style="text-align:right">
+    <button mat-button style="color:rgb(223, 246, 246)" routerLink="/loginhome"><mat-icon>home</mat-icon>Back to home</button>&nbsp;&nbsp;&nbsp;
+    <button mat-button style="color:rgb(223, 246, 246);background-color:rgb(2, 126, 164)" routerLink="/home" routerLinkActive="active"><mat-icon>logout</mat-icon> &nbsp;logout</button>
+  </div>
+<br>
+<div>
+    <button mat-button style="color:rgb(223, 246, 246)" routerLink="/addoncustomer"><mat-icon>add</mat-icon> Add a traveller</button>
+</div>
+</div>
+<!--<div><p>Welcome {{message}}</p></div>-->
+<br><br><br><br>
+<div class="container col-md-5 offset-md-3 " style="font-size: 120%; ">
+    <form>
+        <div class="form-group">
+            <label>Customer Id (Please Enter Your Id)</label>
+            <input id="customerId"  required="required" class="form-control" type="number" [(ngModel)]="booking.customerId" [(ngModel)]="Cid" name="customerId">
+        </div>
+        <div class="form-group">
+            <label>Trip Id</label>
+            <input id="tripId" required="required" class="form-control" type="number" [(ngModel)]="booking.tripId" [(ngModel)]="Tid" name="tripId">
+        </div>
+        <div class="form-group">
+            <label>Booked Date</label>
+            <input id="bookedDate" class="form-control" type="date" [(ngModel)]="booking.dateOfBooking" name="bookedDate" placeholder={{date}}>
+        </div>
+        <div class="form-group">
+            <label>No Of Travellers</label>
+            <input id="noOfTravellers" required="required" class="form-control" type="number" [(ngModel)]="booking.noOfTravellers" name="noOfTravellers">
+        </div>
+        <br><br><br><br>
+        <div style="font-size: 100%;" class="container">
+            <table class="table">
+                <tbody>
+                    <tr>
+                        <th>SL No</th>
+                        <th>Name</th>
+                        <th>DateOfBirth</th>
+                    </tr>
+                    <tr *ngFor="let addoncustomer of addOnCustomers">
+                        <td>{{addoncustomer.slNo}}</td>
+                        <td>{{addoncustomer.name}}</td>
+                        <td>{{addoncustomer.dateOfBirth}}</td>
+                        <td><button class="btn btn-success" (click)="update(addoncustomer.slNo)">update</button></td>
+                        <td><button class="btn btn-danger" (click)="deleteAOC(addoncustomer.slNo)">delete</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <br>
+    </form>
+    </div>
+<div>
+    <form (ngSubmit)="OnSubmit()">
+        <div style="text-align:center">
+            <button mat-button style="color:rgb(223, 246, 246);background-color:rgb(2, 126, 164)" routerLink="/usercredentials" routerLinkActive="active"> Back</button>
+            &nbsp;&nbsp;&nbsp;
+            <button class="btn btn-success" type="Submit"> Submit</button>
+        </div>
+    </form>
+</div>
